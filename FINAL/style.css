@@ -1,0 +1,502 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #ff7171;
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Navigation */
+nav {
+    background-color: #333;
+    padding: 10px 0;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    transition: background 0.3s;
+}
+
+nav a:hover {
+    background-color: #575757;
+}
+
+/* Hero Section */
+.hero {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+    padding: 30px;
+    background: white;
+}
+
+.page1L h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #ff4c4c;
+}
+
+.page1L p {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.page1L a {
+    display: inline-block;
+    background-color: #ff7171;
+    color: white;
+    border-radius: 5px;
+    padding: 10px 20px;
+    text-decoration: none;
+    margin: 10px 10px 0 0;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.page1L a:hover {
+    background-color: #e65c5c;
+}
+
+.page1I img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Services Section */
+.services {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 30px;
+    background: #fff;
+}
+
+.page2 {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    width: 30%;
+    text-align: center;
+    margin: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.page2:hover {
+    transform: translateY(-5px);
+}
+
+.page2 h2 {
+    margin-bottom: 10px;
+    color: #ff4c4c;
+}
+
+
+/* Cars Section */
+.cars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 30px;
+    background: #fff;
+    gap: 20px;
+}
+
+.page3 {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px;
+    width: 22%;  
+    text-align: center;
+    margin: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.page3:hover {
+    transform: translateY(-5px);
+}
+
+.page3 img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+
+
+/* Why Us Section */
+.why-us {
+    background-color: #333;
+    color: white;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.why-us ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.why-us li {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+
+.why-us img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* About Page */
+.about {
+    padding: 30px;
+    background: #fff;
+    margin: 20px auto;
+    width: 80%;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.about h2 {
+    margin-bottom: 10px;
+    color: #ff4c4c;
+}
+
+/* Forms (Apply & Contact Pages) */
+form {
+    background: #fff;
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+form input, form textarea, form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+form button {
+    background-color: #ff7171;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+form button:hover {
+    background-color: #e65c5c;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    margin-top: 20px;
+}
+/* EMI Calculator Section */
+.emi {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.emi h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.emi label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    margin: 12px 0 5px;
+    color: #444;
+}
+
+.emi input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.emi button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff7171;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.emi button:hover {
+    background-color: #e65c5c;
+}
+
+#emiResult {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: green;
+}
+/* Testimonials Section */
+.testimonials {
+    padding: 50px 20px;
+    background-color: #f4f4f4;
+    text-align: center;
+}
+
+.testimonials h1 {
+    font-size: 28px;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.testimonial-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.testimonial-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.testimonial-card h3 {
+    color: #ff7171;
+    font-size: 16px;
+}
+/* FAQ Section */
+.faq {
+    padding: 50px 20px;
+    background-color: #ffffff;
+    text-align: left;
+    max-width: 800px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.faq h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 28px;
+}
+
+.faq details {
+    background-color: #f4f4f4;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.faq details[open] {
+    background-color: #ffeded;
+}
+
+.faq summary {
+    font-weight: bold;
+    font-size: 18px;
+    outline: none;
+}
+
+.faq p {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #555;
+}
+
+
+/*RESPONSIVE STYLING*/
+
+/* Small screens (mobile) */
+@media (max-width: 768px) {
+    
+    /* Navbar links stack vertically */
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    nav a {
+        padding: 10px;
+        display: block;
+    }
+
+    /* Section1 (hero) grid becomes single column */
+    section1 {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    section1 img {
+        margin: 20px 0;
+    }
+
+    /* Section2 (services) stack vertically */
+    section2 {
+        flex-direction: column;
+        align-items: center;
+    }
+    .page2 {
+        width: 90%;
+        margin-bottom: 20px;
+    }
+
+    /* Section3 (car cards) stack vertically */
+    section3 {
+        flex-direction: column;
+        align-items: center;
+    }
+    .page3 {
+        width: 90%;
+        height: auto;
+        margin-bottom: 20px;
+    }
+
+    /* Section4 (Why Choose Us) grid becomes single column */
+    section4 {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    /* Apply & EMI Cards */
+    .card {
+        width: 90%;
+        margin: 20px auto;
+    }
+    .faq {
+        width: 90%;
+        padding: 30px 15px;
+    }
+
+    .faq h1 {
+        font-size: 24px;
+    }
+
+    .faq summary {
+        font-size: 16px;
+    }
+
+    .faq p {
+        font-size: 14px;
+    }
+
+}
+
+/* Extra small screens (phones < 480px) */
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    section1 h1 {
+        font-size: 1.5em;
+    }
+
+    .page2 h2,
+    .page3 h2 {
+        font-size: 16px;
+    }
+
+    .page2 p,
+    .page3 p {
+        font-size: 14px;
+    }
+
+    nav a {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .emi button, .card button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+@media (max-width: 768px) {
+    .testimonial-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
