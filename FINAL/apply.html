@@ -9,20 +9,21 @@
   <body>
     <header>
       <h1>Finसा</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="cars.html">Cars</a>
+        <a href="apply.html">Apply</a>
+        <a href="contact.html">Contact</a>
+      </nav>
     </header>
 
-    <nav>
-      <a href="index.html">Home</a> | <a href="about.html">About Us</a> |
-      <a href="cars.html">Cars</a> | <a href="apply.html">Apply</a> |
-      <a href="contact.html">Contact</a>
-    </nav>
-
     <main>
-      <section class="apply">
-        <h1>Apply for Car Loan</h1>
+      <section class="apply animate-on-scroll">
+        <h2 class="section-title">Apply for Car Loan</h2>
         <form>
           <label for="name">Full Name:</label>
-          <input type="text" id="name" required />
+          <input type="text" id="name" required placeholder="Enter your full name"/>
 
           <label for="car">Select Car:</label>
           <select id="car" required>
@@ -41,34 +42,34 @@
             <option value="renault">Renault Kiger</option>
           </select>
 
-          <label for="loan">Loan Amount:</label>
-          <input type="number" id="loan" required />
+          <label for="loan">Loan Amount (₹):</label>
+          <input type="number" id="loan" required placeholder="e.g. 500000"/>
 
           <label for="duration">Duration (in years):</label>
-          <input type="number" id="duration" required />
+          <input type="number" id="duration" required placeholder="e.g. 5"/>
 
-          <button type="submit">Submit</button>
+          <button type="submit">Submit Application</button>
         </form>
       </section>
 
-      <section class="emi">
-        <h1>EMI Calculator</h1>
+      <section class="emi animate-on-scroll">
+        <h2>EMI Calculator</h2>
         <label for="amount">Loan Amount (₹):</label>
-        <input type="number" id="amount" required />
+        <input type="number" id="amount" required placeholder="e.g. 1000000"/>
 
         <label for="tenure">Tenure (in years):</label>
-        <input type="number" id="tenure" required />
+        <input type="number" id="tenure" required placeholder="e.g. 5"/>
 
         <label for="rate">Interest Rate (% per year):</label>
-        <input type="number" id="rate" required />
+        <input type="number" id="rate" required placeholder="e.g. 8.5"/>
 
         <button type="button" onclick="calculateEMI()">Calculate EMI</button>
 
         <p id="emiResult"></p>
       </section>
-      
-      <section class="faq">
-        <h1>Frequently Asked Questions</h1>
+
+      <section class="faq animate-on-scroll">
+        <h2 class="section-title">Frequently Asked Questions</h2>
 
         <details>
           <summary>What is the maximum loan amount I can get?</summary>
@@ -110,19 +111,24 @@
       <p>&copy; 2025 Finसा. All rights reserved.</p>
     </footer>
 
+    <script src="script.js"></script>
     <script>
       function calculateEMI() {
         let P = document.getElementById("amount").value;
         let N = document.getElementById("tenure").value * 12;
         let R = document.getElementById("rate").value / 12 / 100;
 
+        const resultDisplay = document.getElementById("emiResult");
+
         if (P && N && R) {
           let emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
-          document.getElementById("emiResult").innerHTML =
+          resultDisplay.innerHTML =
             "💰 Your Monthly EMI is: ₹" + emi.toFixed(2);
+            resultDisplay.style.color = "var(--primary-color)";
         } else {
-          document.getElementById("emiResult").innerHTML =
+          resultDisplay.innerHTML =
             "⚠️ Please enter all fields.";
+            resultDisplay.style.color = "#d9534f";
         }
       }
     </script>

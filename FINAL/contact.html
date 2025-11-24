@@ -9,33 +9,33 @@
 <body>
 <header>
   <h1>Contact Us</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="cars.html">Cars</a>
+    <a href="apply.html">Apply</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </header>
-<nav>
-  <a href="index.html">Home</a>|
-  <a href="about.html">About Us</a>|
-  <a href="cars.html">Cars</a>|
-  <a href="apply.html">Apply</a>|
-  <a href="contact.html">Contact</a>
-</nav>
 <main>
-  <form>
-    <h2>Get in Touch</h2>
+  <form class="animate-on-scroll">
+    <h2 style="text-align: center;">Get in Touch</h2>
 
     <label for="name">Your Name:</label>
-    <input type="text" id="name" name="name" required>
+    <input type="text" id="name" name="name" required placeholder="Enter your name">
 
     <label for="email">Your Email:</label>
-    <input type="email" id="email" name="email" required>
+    <input type="email" id="email" name="email" required placeholder="Enter your email">
 
     <label for="message">Message:</label>
-    <textarea id="message" name="message" rows="5" required></textarea>
+    <textarea id="message" name="message" rows="5" required placeholder="How can we help you?"></textarea>
 
     <button type="submit">Send Message</button>
   </form>
 
-  <section class="about" style="margin-top:20px;">
+  <section class="about animate-on-scroll" style="margin-top:20px; background: white; padding: 40px; margin: 40px auto; width: 80%; border-radius: 15px; box-shadow: var(--card-shadow); text-align: center;">
     <h2>Our Office</h2>
-    <p>Email: <a href="mailto:sanjaytak2000@gmail.com">sanjaytak2000@gmail.com</a></p>
+    <p>Email: <a href="mailto:sanjaytak2000@gmail.com" style="color: var(--secondary-color);">sanjaytak2000@gmail.com</a></p>
     <p>Phone: +91 1234567890</p>
     <p>Address: 123 Finसा Street, Ajmer, India</p>
   </section>
@@ -43,5 +43,6 @@
 <footer>
   <p>&copy; 2025 Finसा. All rights reserved.</p>
 </footer>
+<script src="script.js"></script>
 </body>
 </html>

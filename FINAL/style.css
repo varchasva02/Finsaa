@@ -1,3 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #0a2540; /* Deep Corporate Navy */
+    --secondary-color: #007bff; /* Vibrant Blue for actions */
+    --accent-color: #00d4ff; /* Light cyan accent */
+    --text-color: #333333;
+    --text-light: #666666;
+    --background-color: #f8f9fa;
+    --white: #ffffff;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --transition-speed: 0.3s;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,6 +21,14 @@
 
 html, body {
     height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--text-color);
     display: flex;
     flex-direction: column;
 }
@@ -14,489 +37,498 @@ main {
     flex: 1;
 }
 
-
-body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    background-color: #f4f4f4;
-    color: #333;
+/* Typography */
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-weight: 700;
 }
 
-/* Header */
+p {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--primary-color);
+}
+
+/* Header & Navigation */
 header {
-    background-color: #ff7171;
-    color: white;
-    padding: 15px 20px;
-    text-align: center;
-    font-size: 28px;
-    font-weight: bold;
-}
-
-/* Navigation */
-nav {
-    background-color: #333;
-    padding: 10px 0;
-    text-align: center;
+    background-color: var(--white);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
+header h1 {
+    margin: 0;
+    font-size: 28px;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+    background-color: transparent;
+    padding: 0;
+}
+
 nav a {
-    color: white;
-    text-decoration: none;
-    padding: 10px 20px;
-    transition: background 0.3s;
+    color: var(--primary-color);
+    font-weight: 600;
+    padding: 8px 0;
+    position: relative;
+    font-size: 16px;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: width var(--transition-speed);
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 nav a:hover {
-    background-color: #575757;
+    background-color: transparent;
+    color: var(--secondary-color);
 }
 
 /* Hero Section */
 .hero {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
     align-items: center;
-    padding: 30px;
-    background: white;
+    padding: 80px 5%;
+    background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+    gap: 40px;
+    min-height: 80vh;
 }
 
 .page1L h1 {
-    font-size: 2.5em;
+    font-size: 3.5rem;
+    line-height: 1.2;
     margin-bottom: 20px;
-    color: #ff4c4c;
+    background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .page1L p {
     font-size: 1.2em;
-    margin-bottom: 15px;
+    margin-bottom: 30px;
+    max-width: 90%;
 }
 
-.page1L a {
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary, .btn-secondary, form button, .emi button {
     display: inline-block;
-    background-color: #ff7171;
-    color: white;
-    border-radius: 5px;
-    padding: 10px 20px;
-    text-decoration: none;
-    margin: 10px 10px 0 0;
-    font-weight: bold;
-    transition: background 0.3s;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    text-align: center;
+    border: none;
+    font-size: 1rem;
 }
 
-.page1L a:hover {
-    background-color: #e65c5c;
+.btn-primary, form button, .emi button {
+    background-color: var(--secondary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.btn-primary:hover, form button:hover, .emi button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+.btn-secondary {
+    background-color: white;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
 }
 
 .page1I img {
     width: 100%;
-    border-radius: 10px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    transition: transform var(--transition-speed);
+}
+
+.page1I img:hover {
+    transform: scale(1.02);
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin: 60px 0 40px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    border-radius: 2px;
 }
 
 /* Services Section */
 .services {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-around;
-    padding: 30px;
-    background: #fff;
+    justify-content: center;
+    padding: 0 5% 60px;
+    gap: 30px;
 }
 
 .page2 {
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    padding: 20px;
+    background-color: var(--white);
+    border: none;
+    border-radius: 15px;
+    padding: 40px 30px;
     width: 30%;
+    min-width: 300px;
     text-align: center;
-    margin: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
+    box-shadow: var(--card-shadow);
+    transition: all var(--transition-speed);
 }
 
 .page2:hover {
-    transform: translateY(-5px);
+    transform: translateY(-10px);
+    box-shadow: var(--hover-shadow);
 }
 
 .page2 h2 {
-    margin-bottom: 10px;
-    color: #ff4c4c;
+    color: var(--primary-color);
+    font-size: 1.5rem;
 }
-
 
 /* Cars Section */
 .cars {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    padding: 30px;
-    background: #fff;
-    gap: 20px;
+    padding: 0 5% 60px;
+    gap: 30px;
 }
 
 .page3 {
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    padding: 15px;
-    width: 22%;  
+    background-color: var(--white);
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    width: 280px;
     text-align: center;
-    margin: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.3s;
+    box-shadow: var(--card-shadow);
+    transition: all var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .page3:hover {
-    transform: translateY(-5px);
+    transform: translateY(-10px);
+    box-shadow: var(--hover-shadow);
 }
 
 .page3 img {
     width: 100%;
-    height: auto;
+    height: 180px;
+    object-fit: cover;
     border-radius: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
-
+.page3 h2 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
 
 /* Why Us Section */
 .why-us {
-    background-color: #333;
-    color: white;
-    padding: 30px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 80px 5%;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.why-us h1 {
+    color: var(--white);
+    font-size: 2.5rem;
+    margin-bottom: 30px;
 }
 
 .why-us ul {
-    list-style: disc;
-    padding-left: 20px;
+    list-style: none;
+    padding: 0;
 }
 
 .why-us li {
-    margin: 10px 0;
-    font-size: 1.1em;
+    margin: 20px 0;
+    font-size: 1.2rem;
+    padding-left: 30px;
+    position: relative;
+    color: rgba(255,255,255,0.9);
+}
+
+.why-us li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
 }
 
 .why-us img {
     width: 100%;
-    border-radius: 10px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
 }
 
-/* About Page */
-.about {
-    padding: 30px;
-    background: #fff;
-    margin: 20px auto;
-    width: 80%;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.about h2 {
-    margin-bottom: 10px;
-    color: #ff4c4c;
-}
-
-/* Forms (Apply & Contact Pages) */
+/* Forms (Apply & Contact) */
 form {
-    background: #fff;
-    width: 80%;
-    margin: 20px auto;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    background: var(--white);
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
 }
 
 form label {
     display: block;
-    margin: 10px 0 5px;
-    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+    font-weight: 600;
 }
 
 form input, form textarea, form select {
     width: 100%;
-    padding: 10px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 2px solid #e1e1e1;
+    font-family: inherit;
+    transition: border-color var(--transition-speed);
+}
+
+form input:focus, form textarea:focus, form select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+/* EMI Calculator */
+.emi {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+}
+
+#emiResult {
+    margin-top: 25px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    padding: 15px;
+    background-color: #f0f8ff;
+    border-radius: 8px;
+}
+
+/* FAQ */
+.faq {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.faq details {
+    background-color: var(--white);
+    padding: 20px;
     margin-bottom: 15px;
-    border-radius: 5px;
-    border: 1px solid #ddd;
-}
-
-form button {
-    background-color: #ff7171;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    font-size: 1em;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     cursor: pointer;
-    transition: background 0.3s;
+    transition: all 0.3s ease;
 }
 
-form button:hover {
-    background-color: #e65c5c;
+.faq details[open] {
+    background-color: #e3f2fd;
+}
+
+.faq summary {
+    font-weight: 600;
+    color: var(--primary-color);
+    list-style: none; /* Hide default triangle */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+}
+
+.faq details[open] summary::after {
+    content: '-';
 }
 
 /* Footer */
 footer {
+    background-color: var(--primary-color);
+    color: var(--white);
     text-align: center;
-    background-color: #333;
-    color: white;
-    padding: 15px;
-    margin-top: 20px;
-}
-/* EMI Calculator Section */
-.emi {
-    max-width: 500px;
-    margin: 40px auto;
-    padding: 25px;
-    background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    text-align: center;
+    padding: 30px;
+    margin-top: auto;
 }
 
-.emi h1 {
-    font-size: 24px;
-    margin-bottom: 20px;
-    color: #333;
+footer p {
+    color: rgba(255,255,255,0.7);
+    margin: 0;
 }
 
-.emi label {
-    display: block;
-    text-align: left;
-    font-weight: bold;
-    margin: 12px 0 5px;
-    color: #444;
-}
-
-.emi input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    margin-bottom: 15px;
-    font-size: 16px;
-}
-
-.emi button {
-    width: 100%;
-    padding: 12px;
-    background-color: #ff7171;
-    border: none;
-    border-radius: 6px;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.emi button:hover {
-    background-color: #e65c5c;
-}
-
-#emiResult {
-    margin-top: 20px;
-    font-size: 18px;
-    font-weight: bold;
-    color: green;
-}
-/* Testimonials Section */
+/* Testimonials */
 .testimonials {
-    padding: 50px 20px;
-    background-color: #f4f4f4;
-    text-align: center;
-}
-
-.testimonials h1 {
-    font-size: 28px;
-    margin-bottom: 40px;
-    color: #333;
+    background-color: #fff;
+    padding: 60px 5%;
 }
 
 .testimonial-cards {
     display: flex;
     justify-content: center;
+    gap: 30px;
     flex-wrap: wrap;
-    gap: 20px;
 }
 
 .testimonial-card {
-    background-color: #ffffff;
-    border-radius: 10px;
-    padding: 20px;
-    max-width: 300px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 15px;
+    width: 300px;
+    box-shadow: var(--card-shadow);
     text-align: center;
+    transition: transform var(--transition-speed);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
 }
 
 .testimonial-card p {
     font-style: italic;
     color: #555;
-    margin-bottom: 15px;
 }
 
 .testimonial-card h3 {
-    color: #ff7171;
-    font-size: 16px;
-}
-/* FAQ Section */
-.faq {
-    padding: 50px 20px;
-    background-color: #ffffff;
-    text-align: left;
-    max-width: 800px;
-    margin: 40px auto;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 15px;
+    color: var(--primary-color);
+    font-size: 1rem;
 }
 
-.faq h1 {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #333;
-    font-size: 28px;
+/* Animations */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
-.faq details {
-    background-color: #f4f4f4;
-    padding: 15px 20px;
-    margin-bottom: 10px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: 0.3s ease;
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.faq details[open] {
-    background-color: #ffeded;
-}
-
-.faq summary {
-    font-weight: bold;
-    font-size: 18px;
-    outline: none;
-}
-
-.faq p {
-    margin-top: 10px;
-    font-size: 16px;
-    color: #555;
-}
-
-
-/*RESPONSIVE STYLING*/
-
-/* Small screens (mobile) */
+/* Responsive */
 @media (max-width: 768px) {
-    
-    /* Navbar links stack vertically */
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
     nav {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-    nav a {
-        padding: 10px;
-        display: block;
+        margin-top: 20px;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 
-    /* Section1 (hero) grid becomes single column */
-    section1 {
+    .hero {
         grid-template-columns: 1fr;
         text-align: center;
+        padding: 40px 20px;
     }
 
-    section1 img {
-        margin: 20px 0;
+    .page1L h1 {
+        font-size: 2.5rem;
     }
 
-    /* Section2 (services) stack vertically */
-    section2 {
+    .page1L p {
+        margin: 0 auto 30px;
+    }
+
+    .cta-buttons {
+        justify-content: center;
+    }
+
+    .services, .cars, .why-us, .testimonial-cards {
         flex-direction: column;
         align-items: center;
     }
-    .page2 {
-        width: 90%;
-        margin-bottom: 20px;
+
+    .page2, .page3, .testimonial-card {
+        width: 100%;
+        max-width: 400px;
     }
 
-    /* Section3 (car cards) stack vertically */
-    section3 {
-        flex-direction: column;
-        align-items: center;
-    }
-    .page3 {
-        width: 90%;
-        height: auto;
-        margin-bottom: 20px;
-    }
-
-    /* Section4 (Why Choose Us) grid becomes single column */
-    section4 {
+    .why-us {
         grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    /* Apply & EMI Cards */
-    .card {
-        width: 90%;
-        margin: 20px auto;
-    }
-    .faq {
-        width: 90%;
-        padding: 30px 15px;
-    }
-
-    .faq h1 {
-        font-size: 24px;
-    }
-
-    .faq summary {
-        font-size: 16px;
-    }
-
-    .faq p {
-        font-size: 14px;
-    }
-
-}
-
-/* Extra small screens (phones < 480px) */
-@media (max-width: 480px) {
-
-    header h1 {
-        font-size: 20px;
-    }
-
-    section1 h1 {
-        font-size: 1.5em;
-    }
-
-    .page2 h2,
-    .page3 h2 {
-        font-size: 16px;
-    }
-
-    .page2 p,
-    .page3 p {
-        font-size: 14px;
-    }
-
-    nav a {
-        font-size: 14px;
-        padding: 8px;
-    }
-
-    .emi button, .card button {
-        font-size: 14px;
-        padding: 10px;
-    }
-}
-@media (max-width: 768px) {
-    .testimonial-cards {
-        flex-direction: column;
-        align-items: center;
     }
 }
